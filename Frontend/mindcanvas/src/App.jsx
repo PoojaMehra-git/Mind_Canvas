@@ -89,7 +89,7 @@ export default function App() {
                 ) : (
                   <div className="w-full flex flex-col items-center">
                  <span className="text-sm text-[#5C6460] bg-[#EAE8E1]/60 rounded-full px-3 py-1 mb-4">
-                  A quiet space to untangle your mind
+                  A quiet space to untangle your mind.
                  </span>
                  <h1 className="text-2xl md:text-4xl font-serif text-center font-normal mb-8 text-[#1F2421]">
                   What is sitting with you today?
