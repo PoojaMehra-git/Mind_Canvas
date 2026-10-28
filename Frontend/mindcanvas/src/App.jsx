@@ -1,0 +1,135 @@
+import {Lock, Sparkles,  RefreshCw} from "lucide-react";
+import {useState} from "react";
+
+
+export default function App() {
+  const [isReflected, setIsReflected] = useState(false);
+  const [thoughts, setThoughts] = useState("");
+  const [reflection, setReflection] = useState(null);
+  const [loading, setLoading] = useState(false);
+  // const[error, setError] = useState(null);
+
+  const handleGenerateReflection = async () => {
+    if (!thoughts.trim()) return;
+
+    setLoading(true);
+    // setError(null);
+
+    try {
+      const res = await fetch('http://localhost:5000/api/reflect', {
+        method: 'POST',
+        headers: {'Content-type': 'application/json'},
+       body: JSON.stringify({ journalText: thoughts }),
+      });
+
+      if(!res.ok) throw new Error("failed to generate reflection");
+
+      const data = await res.json();
+      setReflection(data);
+      setIsReflected(true);
+    } catch(err){
+      // setError(err.message);
+       console.error("Error generating reflection:", err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setThoughts("");
+    setReflection(null);
+    setIsReflected(false);
+    // setError(null);
+  };
+
+  return (
+    <>
+    <div className="flex flex-col min-h-screen bg-[#FAF0D3]  ">
+      {/* Navbar */}
+         <header className="flex items-center justify-between w-full p-4 shadow-amber-100">
+          <div className="flex items-center space-x-2">
+          <span className="text-xl">🌿</span>
+          <span className="font-serif font-semibold text-xl tracking-tight">MindCanvas</span>
+          </div>
+
+          <button className="flex items-center space-x-2 px-4 py-2  text-[#2D5B27] rounded-3xl hover:bg-[#cceda8]/50 focus:outline-none focus:ring-2 focus:ring-[#f5faf5]">
+            <span className="font-medium">Past Journals</span>
+          </button>
+         </header>
+              {/* Main Content */}
+              <main className="flex flex-col items-center p-4 bg-[#FAF0D3] max-w-2xl mx-auto flex-1 justify-center">
+                {isReflected ? (
+                    <div className="w-full flex flex-col items-center">
+                      {/*Mood badge*/ }
+                     <span className="text-xs bg-[#E8F3EC] text-[#2D5A3E] rounded-full px-4 py-1.5 font-medium mb-4 ">
+                          {reflection?.mood || "Calm"}
+                     </span>
+                     {/*Reflection content */}
+                     <div className="bg-white rounded-2xl shadow-sm p-6 border border-[#EBEAE5] w-full">
+                      <p className="font-serif text-lg leading-relaxed text-[#2D312E] mb-6">
+                            {reflection?.reflection || "Take a moment to reflect on your thoughts and feelings."}
+                        </p>
+
+                       {/* Micro-Action Box (Card ke andar) */}
+                          <div className="text-sm p-4 rounded-xl bg-[#F9FAFB] text-[#4B5563] border border-[#F0EFEB]">
+                             <span className="font-medium text-[#2D5A3E] block mb-1">🌱 Gentle Next Step</span>
+                              <p>{reflection?.microAction || "Consider taking a short walk or practicing deep breathing to clear your mind."}</p>
+                              </div>
+                     </div>
+                      {/*Button group*/ }  
+                      <div className="flex items-center gap-3 mt-6">
+                          <button className="bg-[#3F5E4D] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#305B43]"
+                          >Save to Journal</button>  
+                           <button
+                            onClick={handleReset}
+                            className="bg-[#b3cabd] text-[#262926] px-4 py-2 rounded-full text-sm font-medium hover:bg-[#b3cabd]/80"
+                          >Write Another</button>   
+                      </div>
+                    </div>
+                ) : (
+                  <div className="w-full flex flex-col items-center">
+                 <span className="text-sm text-[#5C6460] bg-[#EAE8E1]/60 rounded-full px-3 py-1 mb-4">
+                  A quiet space to untangle your mind
+                 </span>
+                 <h1 className="text-2xl md:text-4xl font-serif text-center font-normal mb-8 text-[#1F2421]">
+                  What is sitting with you today?
+                 </h1>
+                 <div className="w-full bg-white rounded-2xl shadow-sm p-6 border border-[#EBEAE5]">
+                  <textarea
+                  value={thoughts}
+                  onChange={(e)=>setThoughts(e.target.value)}
+
+                  placeholder="Type freely... your thoughts are safe, uncensored, and private."
+                  className="w-full h-36 bg-transparent resize-none outline-none text-[#2D312E] placeholder-[#9E9D98]"
+                  />
+                  <div className="flex items-center justify-between pt-4 border-t border-[#F4F3F0] mt-2">
+                     <span className="text-sm  text-[#9E9D98] flex items-center">
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>100% Private</span>
+                     </span>
+      
+                  <button 
+                   disabled={loading || !thoughts.trim()}
+                   onClick={handleGenerateReflection}
+                  className="bg-[#2D5B27] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-[#23471E] disabled:opacity-40 disabled:cursor-not-allowed">
+                       
+                 {loading ? (<>
+                       <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span className="ml-2">Reflecting...</span>
+                  </>) : (
+                    <>
+                    <Sparkles className="w-4 h-4" />
+                    <span className="ml-2">Reflect & Unload</span>
+                    </>
+                  )}
+                 
+                  </button>
+                  </div>
+                 </div>
+                 </div>
+                   )}
+          </main>
+    </div>
+    </>
+  );
+}

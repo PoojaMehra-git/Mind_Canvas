@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials & Certificates
+*.pem
+*.key
+*.cert
+*service-account*.json
+credentials.json
+
+# Local Databases & Logs
+*.log
+*.sqlite
+*.db
