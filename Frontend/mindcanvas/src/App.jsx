@@ -1,5 +1,7 @@
 import {Lock, Sparkles,  RefreshCw} from "lucide-react";
 import {useState} from "react";
+import { saveNewEntry, getSavedEntries } from "./utils/storage";
+import JournalDrawer from "./components/JournalDrawer";
 
 
 export default function App() {
@@ -8,6 +10,31 @@ export default function App() {
   const [reflection, setReflection] = useState(null);
   const [loading, setLoading] = useState(false);
   // const[error, setError] = useState(null);
+  const [isSaved, setIsSaved] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [savedEntries, setSavedEntries] = useState([]);
+
+// Drawer open karte waqt fresh entries load karne ke liye
+const openDrawer = () => {
+  setSavedEntries(getSavedEntries());
+  setIsDrawerOpen(true);
+};
+
+  const handleSaveToJournal = () => {
+    if (!reflection) return;
+
+    const entryData = saveNewEntry({
+      rawThoughts: thoughts,
+      mood: reflection.mood,
+      reflection: reflection.reflection,
+      microAction: reflection.microAction,
+    });
+
+    if (entryData) {
+      setIsSaved(true);
+      console.log("Entry saved:", entryData);
+    }
+  }
 
   const handleGenerateReflection = async () => {
     if (!thoughts.trim()) return;
@@ -52,7 +79,9 @@ export default function App() {
           <span className="font-serif font-semibold text-xl tracking-tight">MindCanvas</span>
           </div>
 
-          <button className="flex items-center space-x-2 px-4 py-2  text-[#2D5B27] rounded-3xl hover:bg-[#cceda8]/50 focus:outline-none focus:ring-2 focus:ring-[#f5faf5]">
+          <button
+           onClick={openDrawer}
+           className="flex items-center space-x-2 px-4 py-2  text-[#2D5B27] rounded-3xl hover:bg-[#cceda8]/50 focus:outline-none focus:ring-2 focus:ring-[#f5faf5]">
             <span className="font-medium">Past Journals</span>
           </button>
          </header>
@@ -78,8 +107,13 @@ export default function App() {
                      </div>
                       {/*Button group*/ }  
                       <div className="flex items-center gap-3 mt-6">
-                          <button className="bg-[#3F5E4D] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#305B43]"
-                          >Save to Journal</button>  
+                          <button 
+                          onClick={handleSaveToJournal}
+                          disabled={isSaved}
+                          className="bg-[#3F5E4D] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#305B43]"
+                          >
+                            {isSaved ? "Saved to Journal" : "Save to Journal"}
+                          </button>  
                            <button
                             onClick={handleReset}
                             className="bg-[#b3cabd] text-[#262926] px-4 py-2 rounded-full text-sm font-medium hover:bg-[#b3cabd]/80"
@@ -129,6 +163,11 @@ export default function App() {
                  </div>
                    )}
           </main>
+          <JournalDrawer 
+         isOpen={isDrawerOpen} 
+         onClose={() => setIsDrawerOpen(false)} 
+         entries={savedEntries} 
+/>
     </div>
     </>
   );
