@@ -1,6 +1,6 @@
+import { Trash2 } from "lucide-react";
 
-
-export default function JournalDrawer({ isOpen, onClose, entries = [] }) {
+export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete }) {
   if (!isOpen) return null;
 
   return (
@@ -45,6 +45,13 @@ export default function JournalDrawer({ isOpen, onClose, entries = [] }) {
                       {entry.mood || 'Reflective'}
                     </span>
                     <span className="text-xs text-gray-400">{entry.dateFormatted}</span>
+                    <button
+                     onClick={() => onDelete(entry.id)}
+                     className="text-gray-400 hover:text-red-500 text-xs p-1 transition"
+                     title="Delete entry" 
+                    >
+                     <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
                   <p className="text-xs text-gray-500 italic mb-2 line-clamp-2">

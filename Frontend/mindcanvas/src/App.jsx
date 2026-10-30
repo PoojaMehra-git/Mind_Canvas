@@ -1,6 +1,6 @@
 import {Lock, Sparkles,  RefreshCw} from "lucide-react";
 import {useState} from "react";
-import { saveNewEntry, getSavedEntries } from "./utils/storage";
+import { saveNewEntry, getSavedEntries, deleteEntry } from "./utils/storage";
 import JournalDrawer from "./components/journalDrawer.jsx";
 
 
@@ -18,6 +18,11 @@ export default function App() {
 const openDrawer = () => {
   setSavedEntries(getSavedEntries());
   setIsDrawerOpen(true);
+};
+
+const handleDeleteEntry = (id) => {
+  const updated = deleteEntry(id);
+  setSavedEntries(updated);
 };
 
   const handleSaveToJournal = () => {
@@ -168,6 +173,7 @@ const openDrawer = () => {
          isOpen={isDrawerOpen} 
          onClose={() => setIsDrawerOpen(false)} 
          entries={savedEntries} 
+         onDelete={handleDeleteEntry}
 />
     </div>
     </>

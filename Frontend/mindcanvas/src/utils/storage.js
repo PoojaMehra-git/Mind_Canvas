@@ -36,4 +36,14 @@ export const saveNewEntry = (entryData) => {
     console.error('Failed to save entry to localStorage:', error);
     return null;
   }
+
 };
+
+ // To delete a journal entry 
+  export const deleteEntry = (id) => {
+    const currentEntries = getSavedEntries();
+    const updatedEntries = currentEntries.filter((entry) => entry.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedEntries));
+    return updatedEntries;
+    
+  };
