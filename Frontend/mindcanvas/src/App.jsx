@@ -1,7 +1,7 @@
 import {Lock, Sparkles,  RefreshCw} from "lucide-react";
 import {useState} from "react";
 import { saveNewEntry, getSavedEntries } from "./utils/storage";
-import JournalDrawer from "./components/JournalDrawer";
+import JournalDrawer from "./components/journalDrawer.jsx";
 
 
 export default function App() {
@@ -67,6 +67,7 @@ const openDrawer = () => {
     setReflection(null);
     setIsReflected(false);
     // setError(null);
+    setIsSaved(false);
   };
 
   return (
