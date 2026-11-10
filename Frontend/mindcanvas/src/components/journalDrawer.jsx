@@ -1,6 +1,15 @@
-import { Trash2 } from "lucide-react";
+import {useState} from "react";
+import { Trash2, BookOpen } from "lucide-react";
 
 export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete }) {
+  const [selectedMood, setSelectedMood] = useState("All");
+
+  const moods = ["All", ...new Set(entries.map((e) => e.mood || "Reflective"))];
+
+  const displayedEntries = selectedMood === "All" 
+  ? entries
+  : entries.filter((e) => (e.mood || "Reflective").toLowerCase() === selectedMood.toLowerCase());
+
   if (!isOpen) return null;
 
   return (
@@ -28,14 +37,44 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
             </button>
           </div>
 
+          {/* Mood Filter Chips */}
+          {entries.length > 0 && (
+            <div className="flex gap-2 px-6 py-2 overflow-x-auto border-b border-stone-100 no-scrollbar">
+              {moods.map((mood) => {
+                const isActive = selectedMood.toLowerCase() === mood.toLowerCase();
+                return (
+                  <button
+                  key={mood}
+                  onClick={() => setSelectedMood(mood)}
+                 className={`text-xs px-3 py-1 rounded-full whitespace-nowrap transition-colors ${
+            isActive
+              ? "bg-stone-800 text-white font-medium"
+              : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+          }`}
+                  >
+                    {mood}
+                  </button>
+                );
+              })}
+
+            </div>
+
+          )}
+
           {/* Entries List */}
           <div className="flex-1 overflow-y-auto p-6 space-y-4">
             {entries.length === 0 ? (
-              <div className="text-center py-12 text-gray-400 text-sm">
-                No past journals yet. Save your first reflection! 🌿
-              </div>
+              <div className="flex flex-col items-center justify-center h-64 text-center px-4">
+    <div className="w-12 h-12 rounded-full bg-stone-100 flex items-center justify-center text-stone-400 mb-3">
+      <BookOpen className="w-6 h-6" />
+    </div>
+    <p className="text-stone-600 font-medium text-sm">No reflections saved yet</p>
+    <p className="text-stone-400 text-xs mt-1 max-w-50">
+      When you reflect and hit &quot;Save to Journal&quot;, your thoughts will appear here.
+    </p>
+  </div>
             ) : (
-              entries.map((entry) => (
+              displayedEntries.map((entry) => (
                 <div 
                   key={entry.id} 
                   className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100/60 hover:shadow-sm transition"
