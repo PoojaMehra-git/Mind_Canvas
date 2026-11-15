@@ -1,7 +1,7 @@
 import {Lock, Sparkles,  RefreshCw} from "lucide-react";
 import {useState} from "react";
 import { saveNewEntry, getSavedEntries, deleteEntry } from "./utils/storage";
-import JournalDrawer from "./components/journalDrawer.jsx";
+import JournalDrawer from "./components/JournalDrawer.jsx";
 
 
 export default function App() {
@@ -77,9 +77,9 @@ const handleDeleteEntry = (id) => {
 
   return (
     <>
-    <div className="flex flex-col min-h-screen bg-[#FAF0D3]  ">
+    <div className="flex flex-col min-h-screen bg-[#FAF0D3]">
       {/* Navbar */}
-         <header className="flex items-center justify-between w-full p-4 shadow-amber-100">
+         <header className="flex items-center justify-between w-full p-4 shadow-amber-100 border-b border-[#ebd0b0]">
           <div className="flex items-center space-x-2">
           <span className="text-xl">🌿</span>
           <span className="font-serif font-semibold text-xl tracking-tight">MindCanvas</span>
@@ -128,12 +128,14 @@ const handleDeleteEntry = (id) => {
                     </div>
                 ) : (
                   <div className="w-full flex flex-col items-center">
-                 <span className="text-sm text-[#5C6460] bg-[#EAE8E1]/60 rounded-full px-3 py-1 mb-4">
+                   
+                 <span className="text-sm text-[#2D5B27] bg-[#d7ebd4]/60 rounded-full px-3 py-1 mb-5">
                   A quiet space to untangle your mind.
                  </span>
-                 <h1 className="text-2xl md:text-4xl font-serif text-center font-normal mb-8 text-[#1F2421]">
+                 <h1 className="text-2xl md:text-4xl font-serif text-center font-normal mb-12 text-[#1F2421]">
                   What is sitting with you today?
                  </h1>
+                 
                  <div className="w-full bg-white rounded-2xl shadow-sm p-6 border border-[#EBEAE5]">
                   <textarea
                   value={thoughts}
@@ -158,8 +160,10 @@ const handleDeleteEntry = (id) => {
                         <span className="ml-2">Reflecting...</span>
                   </>) : (
                     <>
-                    <Sparkles className="w-4 h-4" />
+                    <div className="flex items-center gap-1">
+                    <Sparkles className="w-5 h-5" />
                     <span className="ml-2">Reflect & Unload</span>
+                    </div>
                     </>
                   )}
                  

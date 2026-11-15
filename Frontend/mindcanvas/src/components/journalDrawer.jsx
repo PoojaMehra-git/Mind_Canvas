@@ -77,7 +77,7 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
               displayedEntries.map((entry) => (
                 <div 
                   key={entry.id} 
-                  className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100/60 hover:shadow-sm transition"
+                  className="p-4 rounded-2xl bg-[#F7E1C7]/50 border border-[#ebd0b0]/30 hover:shadow-sm transition"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
