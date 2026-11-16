@@ -1,14 +1,28 @@
 import {useState} from "react";
-import { Trash2, BookOpen } from "lucide-react";
+import { Trash2, BookOpen, Search, X } from "lucide-react";
 
 export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete }) {
   const [selectedMood, setSelectedMood] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const moods = ["All", ...new Set(entries.map((e) => e.mood || "Reflective"))];
 
-  const displayedEntries = selectedMood === "All" 
-  ? entries
-  : entries.filter((e) => (e.mood || "Reflective").toLowerCase() === selectedMood.toLowerCase());
+  // const displayedEntries = selectedMood === "All" 
+  // ? entries
+  // : entries.filter((e) => (e.mood || "Reflective").toLowerCase() === selectedMood.toLowerCase());
+
+  const filteredEntries = entries.filter((entry) => {
+    const matchMood = selectedMood === "All" || 
+    entry.mood?.toLowerCase() === selectedMood.toLowerCase();
+
+    const query = searchQuery.trim().toLowerCase();
+
+    const matchesSearch = !query ||
+    entry.thought?.toLowerCase().includes(query) ||
+    entry.reflection?.toLowerCase().includes(query);
+
+    return matchMood && matchesSearch;
+  });
 
   if (!isOpen) return null;
 
@@ -36,6 +50,30 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
               ✕
             </button>
           </div>
+
+          {/* Search Bar */}
+        
+           <div className="px-6 pt-3 pb-2">
+           <div className="relative">
+             <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search thoughts or reflections..."
+                className="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-[#FAF0D3]/60 border border-[#ebd0b0]/60 text-stone-700 placeholder:text-stone-400 focus:outline-none focus:border-[#2D5B27]/50"
+              />
+                {searchQuery && (
+                 <button
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+                 >
+                   <X className="w-4 h-4" />
+                 </button>
+                )}
+                </div>
+             </div>
 
           {/* Mood Filter Chips */}
           {entries.length > 0 && (
@@ -73,8 +111,20 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
       When you reflect and hit &quot;Save to Journal&quot;, your thoughts will appear here.
     </p>
   </div>
-            ) : (
-              displayedEntries.map((entry) => (
+            ) : filteredEntries.length === 0 ? (
+                <div className="text-center py-10 text-sm text-stone-500">
+                  <p>No journal entries match your search.</p>
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="mt-2 text-[#2D5B27] font-medium hover:underline">
+                    Clear search
+                      </button>
+                  )}
+                </div>
+              ) : (
+              
+              filteredEntries.map((entry) => (
                 <div 
                   key={entry.id} 
                   className="p-4 rounded-2xl bg-[#F7E1C7]/50 border border-[#ebd0b0]/30 hover:shadow-sm transition"
@@ -114,6 +164,7 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
                 </div>
               ))
             )}
+          
           </div>
 
         </div>

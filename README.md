@@ -15,7 +15,8 @@ cd backend
 npm install
 # Add .env with GEMINI_API_KEY=your_key and PORT=5000
 npm run dev
-2. Frontend
+
+### 2. Frontend
 Bash
 cd frontend
 npm install
