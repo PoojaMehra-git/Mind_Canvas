@@ -58,7 +58,7 @@ Open `http://localhost:5173` in your browser.
 
 ## 🔗 Live Demo
 
-- **Frontend:** *[Add your Vercel/Netlify link after deploying]*
+- **Frontend:** [MindCanvas Live](https://mind-canvas-map3.vercel.app)
 
 ## 📌 Future Improvements
 
