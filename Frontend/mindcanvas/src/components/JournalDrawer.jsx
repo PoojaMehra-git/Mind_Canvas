@@ -1,9 +1,11 @@
 import {useState} from "react";
+import EntryModal from "./EntryModal";
 import { Trash2, BookOpen, Search, X } from "lucide-react";
 
 export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete }) {
   const [selectedMood, setSelectedMood] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedEntry, setSelectedEntry] = useState(null);
 
   const moods = ["All", ...new Set(entries.map((e) => e.mood || "Reflective"))];
 
@@ -24,9 +26,10 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
     return matchMood && matchesSearch;
   });
 
-  if (!isOpen) return null;
+if (!isOpen && !selectedEntry) return null;
 
   return (
+    <>
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop overlay */}
       <div 
@@ -127,6 +130,7 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
               filteredEntries.map((entry) => (
                 <div 
                   key={entry.id} 
+                  onClick={() => setSelectedEntry(entry)}
                   className="p-4 rounded-2xl bg-[#F7E1C7]/50 border border-[#ebd0b0]/30 hover:shadow-sm transition"
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -135,7 +139,9 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
                     </span>
                     <span className="text-xs text-gray-400">{entry.dateFormatted}</span>
                     <button
-                     onClick={() => onDelete(entry.id)}
+                     onClick={(e) => { 
+                      e.stopPropagation();
+                      onDelete(entry.id)}}
                      className="text-gray-400 hover:text-red-500 text-xs p-1 transition"
                      title="Delete entry" 
                     >
@@ -170,5 +176,11 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
         </div>
       </div>
     </div>
+
+    <EntryModal
+      entry={selectedEntry}
+      onClose={() => setSelectedEntry(null)}
+    />
+    </>
   );
 }
