@@ -1,11 +1,11 @@
 import {useState} from "react";
-import EntryModal from "./EntryModal";
+
 import { Trash2, BookOpen, Search, X } from "lucide-react";
 
-export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete }) {
+export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete, onSelectEntry }) {
   const [selectedMood, setSelectedMood] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedEntry, setSelectedEntry] = useState(null);
+
 
   const moods = ["All", ...new Set(entries.map((e) => e.mood || "Reflective"))];
 
@@ -26,7 +26,7 @@ export default function JournalDrawer({ isOpen, onClose, entries = [], onDelete 
     return matchMood && matchesSearch;
   });
 
-if (!isOpen && !selectedEntry) return null;
+if (!isOpen) return null;
 
   return (
     <>
@@ -130,7 +130,7 @@ if (!isOpen && !selectedEntry) return null;
               filteredEntries.map((entry) => (
                 <div 
                   key={entry.id} 
-                  onClick={() => setSelectedEntry(entry)}
+                  onClick={() => onSelectEntry(entry)}
                   className="p-4 rounded-2xl bg-[#F7E1C7]/50 border border-[#ebd0b0]/30 hover:shadow-sm transition"
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -176,11 +176,6 @@ if (!isOpen && !selectedEntry) return null;
         </div>
       </div>
     </div>
-
-    <EntryModal
-      entry={selectedEntry}
-      onClose={() => setSelectedEntry(null)}
-    />
     </>
   );
 }

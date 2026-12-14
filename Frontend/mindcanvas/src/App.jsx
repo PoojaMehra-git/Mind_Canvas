@@ -2,6 +2,7 @@ import {Lock, Sparkles,  RefreshCw} from "lucide-react";
 import {useState} from "react";
 import { saveNewEntry, getSavedEntries, deleteEntry } from "./utils/storage";
 import JournalDrawer from "./components/JournalDrawer";
+import EntryModal from "./components/EntryModal";
 
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
   const [isSaved, setIsSaved] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [savedEntries, setSavedEntries] = useState([]);
+  const [selectedEntry, setSelectedEntry] = useState(null);
 
 // Drawer open karte waqt fresh entries load karne ke liye
 const openDrawer = () => {
@@ -178,6 +180,12 @@ const handleDeleteEntry = (id) => {
          onClose={() => setIsDrawerOpen(false)} 
          entries={savedEntries} 
          onDelete={handleDeleteEntry}
+         onSelectEntry={(entry) => setSelectedEntry(entry)}
+/>
+
+<EntryModal
+  entry={selectedEntry}
+  onClose={() => setSelectedEntry(null)}
 />
     </div>
     </>
