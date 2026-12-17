@@ -9,6 +9,9 @@ A calm, minimalistic mental reflection and journaling web application designed t
 - **Persistent Local Storage:** Automatically saves journal entries locally in the browser (`localStorage`) for instant access and privacy.
 - **Past Journals Drawer:** Slide-over drawer to browse, filter, and search through previous reflections in real time.
 - **Responsive Design:** Seamless layout across desktop and mobile viewports.
+- **Mood Badges & Micro-Actions:** Displays AI-generated reflections with mood indicators and gentle, actionable prompts.
+- **Easy Entry Management:** Save and delete past journal entries effortlessly from the slide-out drawer.
+
 
 ## 🛠️ Tech Stack
 
@@ -18,13 +21,14 @@ A calm, minimalistic mental reflection and journaling web application designed t
 - **Design:** Wireframed and prototyped in Figma
 
 ## 📂 Project Structure
-
+```
 MindCanvas/
 ├── Frontend/
 │   └── mindcanvas/        # React + Vite + Tailwind CSS client
 ├── Backend/               # Node.js + Express API (/api/reflect)
 ├── NOTES.md               # Architecture & development notes
 └── README.md
+```
 
 ## 🚀 Getting Started
 
@@ -34,7 +38,7 @@ MindCanvas/
 
 ### 1. Clone the repository
 ```bash
-git clone <https://github.com/PoojaMehra-git/Mind_Canvas.git>
+git clone https://github.com/PoojaMehra-git/Mind_Canvas.git
 cd MindCanvas
 ```
 
