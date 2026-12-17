@@ -59,7 +59,7 @@ Open `http://localhost:5173` in your browser.
 ## 🔗 Live Demo
 
 - **Frontend (Vercel):** [MindCanvas Live](https://mind-canvas-map3.vercel.app)
-- **Backend API (Render):** `https://mind-canvas-backend-mnsp.onrender.com` *(Free tier — may take ~30–40s to wake up on first request)*
+- **Backend API (Render):** [MindCanvas Backend on Render](https://mind-canvas-backend-mnsp.onrender.com) 
 
 ## 📌 Future Improvements
 
